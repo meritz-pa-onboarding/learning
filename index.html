@@ -99,6 +99,12 @@ body{font-family:'Pretendard','Malgun Gothic','맑은 고딕','Apple SD Gothic N
 .nav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;font-size:12px;color:var(--muted);cursor:pointer;padding:4px 0}
 .nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav button.on{color:var(--br);font-weight:800}
+.notice{background:#FFF4E5;color:#8A4B00;border:1px solid #F5C98B;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5}
+.notice b{color:#B45309}
+@media (prefers-color-scheme: dark){.notice{background:rgba(217,119,6,.14);color:#F5C98B;border-color:rgba(217,119,6,.4)}.notice b{color:#FBBF24}}
+.tip{margin:10px 0 0;font-size:12px;color:var(--muted);background:var(--soft);border-radius:10px;padding:8px 10px}
+.tip b{color:var(--br)}
+.done-tag{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 8px;margin-left:6px}
 .err{background:var(--br-t);color:var(--br);border-radius:12px;padding:12px;font-size:13px}
 </style>
 </head>
@@ -109,6 +115,8 @@ body{font-family:'Pretendard','Malgun Gothic','맑은 고딕','Apple SD Gothic N
     <p class="sub">기준: <span id="asof">—</span> · 12월 선행 차수</p>
     <p class="take"><span id="t-scope">전체:</span> 1~10단계까지 끝낸 사람은 신청자의 <b class="num" data-k="rate10" data-u="%">—</b>이고, 11단계만 남은 사람이 <b class="num" data-k="only11">—</b>명이에요.</p>
   </header>
+
+  <div class="notice" id="n34" hidden><b>3·4차 확인!</b> 1~4단계(동영상) 소미션 적립금은 <b>오늘(12/1)까지 500원</b>, 12/2부터는 0원이에요. 3·4차 후보자 동영상은 오늘 안에 끝내도록 챙겨 주세요.</div>
 
   <nav class="tabs" id="tabs" aria-label="센터 선택"></nav>
 
@@ -138,23 +146,12 @@ body{font-family:'Pretendard','Malgun Gothic','맑은 고딕','Apple SD Gothic N
       <div class="bar" role="img" aria-label="1~11단계 목표 달성률"><i id="bar11" style="width:0"></i></div>
       <div class="cap"><span>달성 = 1~10단계 완료 − 11단계만 남음</span><b class="num" data-k="rate11" data-u="%">—</b></div>
     </div>
-  </section>
-
-  <section class="card" id="sum">
-    <h2>1~5단계 학습 목표 <span class="pill" id="pill">—</span></h2>
-    <p class="note">목표 = 이번 달 1~5단계를 끝내야 하는 인원</p>
-    <div class="g3">
-      <div><p class="k">목표</p><p class="v num"><span data-k="target">—</span><span class="u">명</span></p></div>
-      <div><p class="k">달성</p><p class="v num br"><span data-k="done5">—</span><span class="u">명</span></p></div>
-      <div><p class="k">목표까지 남음</p><p class="v num"><span data-k="left">—</span><span class="u">명</span></p></div>
-    </div>
-    <div class="bar" role="img" aria-label="1~5단계 목표 달성률"><i id="bar5" style="width:0"></i></div>
-    <div class="cap"><span><span class="num" data-k="done5">—</span>명 / <span class="num" data-k="target">—</span>명</span><b class="num" data-k="rate5" data-u="%">—</b></div>
+    <p class="tip">11단계 Spot: 시험 당일 15시(21차 19시)까지 <b>1~11단계 달성 시 매니저 적립금 인당 5천원</b>, 11단계만 달성 시 2천원 (중복 없음)</p>
   </section>
 
   <section class="card" id="todo">
     <h2>오늘 연락할 후보자</h2>
-    <p class="note">시험 임박 = 시험이 7일 안 남았는데 1~5단계를 다 못 끝낸 후보자</p>
+    <p class="note">시험 임박 = 시험이 7일 안 남았는데 1~5단계(기본)도 다 못 끝낸 후보자 · 11단계 직전 = 10단계까지 끝내고 11단계(최종 모의고사)만 남은 후보자</p>
     <div class="box"><div class="g3">
       <div><p class="k">시험 임박<br>진척 부족</p><p class="v num br"><span data-k="soon">—</span><span class="u">명</span></p></div>
       <div><p class="k">11단계<br>직전</p><p class="v num"><span data-k="only11">—</span><span class="u">명</span></p></div>
@@ -163,8 +160,20 @@ body{font-family:'Pretendard','Malgun Gothic','맑은 고딕','Apple SD Gothic N
   </section>
 
   <section class="card" id="centers">
-    <h2>센터별 1~5단계 달성률 <small>누르면 매니저별</small></h2>
+    <h2>센터별 1~11단계 목표 달성률 <small>누르면 매니저별</small></h2>
     <div class="list" id="clist"><p class="empty">불러오는 중…</p></div>
+  </section>
+
+  <section class="card" id="sum">
+    <h2><span>1~5단계 학습 목표<span class="done-tag">11/26 마감</span></span> <span class="pill" id="pill">—</span></h2>
+    <p class="note">목표 = 11/26까지 1~5단계를 끝내야 했던 인원 (기간 종료, 참고용)</p>
+    <div class="g3">
+      <div><p class="k">목표</p><p class="v num"><span data-k="target">—</span><span class="u">명</span></p></div>
+      <div><p class="k">달성</p><p class="v num br"><span data-k="done5">—</span><span class="u">명</span></p></div>
+      <div><p class="k">목표까지 남음</p><p class="v num"><span data-k="left">—</span><span class="u">명</span></p></div>
+    </div>
+    <div class="bar" role="img" aria-label="1~5단계 목표 달성률"><i id="bar5" style="width:0"></i></div>
+    <div class="cap"><span><span class="num" data-k="done5">—</span>명 / <span class="num" data-k="target">—</span>명</span><b class="num" data-k="rate5" data-u="%">—</b></div>
   </section>
 
   <section class="card" id="mgr">
@@ -220,19 +229,19 @@ body{font-family:'Pretendard','Malgun Gothic','맑은 고딕','Apple SD Gothic N
   function renderCenters(){
     const box = document.getElementById('clist'); box.replaceChildren();
     for (const c of CN) {
-      const r = SUM[c]; const t = tone(r.rate5);
+      const r = SUM[c]; const t = tone(r.rate11);
       const d = el('details', 'ct' + (scope === c ? ' sel' : '')); if (scope === c) d.open = true;
       const sm = el('summary');
-      const nm = el('div', 'nm', c); nm.appendChild(el('small', null, '남은 ' + fmt(r.left) + '명'));
-      const tr = el('div', 'tr'); const fi = el('i', 'f-' + t); fi.style.width = Math.min(r.rate5 || 0, 100) + '%'; tr.appendChild(fi);
-      sm.append(nm, tr, el('div', 'pc num t-' + t, r.rate5 == null ? '—' : fmt(r.rate5) + '%'), chev());
+      const nm = el('div', 'nm', c); nm.appendChild(el('small', null, fmt(r.done11) + '/' + fmt(r.target11) + '명'));
+      const tr = el('div', 'tr'); const fi = el('i', 'f-' + t); fi.style.width = Math.min(r.rate11 || 0, 100) + '%'; tr.appendChild(fi);
+      sm.append(nm, tr, el('div', 'pc num t-' + t, r.rate11 == null ? '—' : fmt(r.rate11) + '%'), chev());
       d.appendChild(sm);
       const ml = el('div', 'ml');
-      ROWS.filter((x) => x.center === c).map((x) => ({...x, rate5: pct(+x.done5, +x.target)}))
-        .sort((a, b) => (a.rate5 ?? 999) - (b.rate5 ?? 999)).forEach((x) => {
+      ROWS.filter((x) => x.center === c).map((x) => ({...x, rate11: pct(+x.done11, +x.target11)}))
+        .sort((a, b) => (a.rate11 ?? 999) - (b.rate11 ?? 999)).forEach((x) => {
           const row = el('div', 'mr');
-          row.append(el('div', 'mn', x.em), el('div', 'ms', fmt(x.done5) + '/' + fmt(x.target) + '명 · 1~11 ' + fmt(x.done11) + '/' + fmt(x.target11) + '명'),
-            el('div', 'mp num t-' + tone(x.rate5), x.rate5 == null ? '—' : fmt(x.rate5) + '%'));
+          row.append(el('div', 'mn', x.em), el('div', 'ms', '1~11 ' + fmt(x.done11) + '/' + fmt(x.target11) + '명 · 11단계 직전 ' + fmt(x.only11_left) + '명'),
+            el('div', 'mp num t-' + tone(x.rate11), x.rate11 == null ? '—' : fmt(x.rate11) + '%'));
           ml.appendChild(row);
         });
       d.appendChild(ml); box.appendChild(d);
@@ -242,7 +251,7 @@ body{font-family:'Pretendard','Malgun Gothic','맑은 고딕','Apple SD Gothic N
   function renderWho(){
     const box = document.getElementById('who'); box.replaceChildren();
     const rs = ROWS.filter((r) => (scope === '전체' || r.center === scope) && +r.soon > 0)
-      .sort((a, b) => b.soon - a.soon || b.gap - a.gap).slice(0, 8);
+      .sort((a, b) => b.soon - a.soon || b.only11_left - a.only11_left).slice(0, 8);
     if (!rs.length) { box.appendChild(el('li', 'empty', '시험 임박 진척 부족 후보자가 없어요.')); return; }
     rs.forEach((r, i) => {
       const li = el('li'); li.appendChild(el('div', 'rk', String(i + 1)));
@@ -255,6 +264,9 @@ body{font-family:'Pretendard','Malgun Gothic','맑은 고딕','Apple SD Gothic N
   }
 
   function renderAll(){ renderTop(); renderCenters(); renderWho(); }
+
+  const kst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  if (kst <= '2026-12-01') document.getElementById('n34').hidden = false;
 
   const tabs = document.getElementById('tabs');
   ['전체', ...CN].forEach((s) => {
