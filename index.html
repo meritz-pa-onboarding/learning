@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="12월 학습 진척 현황 | 메리츠화재 파트너스">
+<meta property="og:description" content="1~11단계 학습 진척 · 센터·매니저별 현황 (매시 업데이트)">
+<meta property="og:url" content="https://meritz-pa-onboarding.github.io/learning/">
+<meta name="twitter:card" content="summary">
+<title>12월 학습 진척 현황</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--br:#A3123A;--br-t:rgba(163,18,58,.10);--br-l:rgba(163,18,58,.25);--ok:#1E8E5A;--warn:#D97706;
+  --bg:#F4F4F6;--panel:#FFFFFF;--fg:#17171A;--muted:#6B6B73;--line:#E6E6EA;--soft:rgba(0,0,0,.04);--track:rgba(0,0,0,.08)}
+@media (prefers-color-scheme: dark){:root{--bg:#121214;--panel:#1C1C20;--fg:#F2F2F4;--muted:#A0A0A8;--line:#2E2E34;--soft:rgba(255,255,255,.05);--track:rgba(255,255,255,.12);--br-t:rgba(230,70,110,.16)}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font-family:'Pretendard','Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;letter-spacing:-0.02em;word-break:keep-all;line-height:1.45;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px 0;display:flex;flex-direction:column;gap:14px}
+.banner{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.head{text-align:center;padding:8px 0 0}
+.head h1{font-size:24px;font-weight:800;margin:0}
+.sub{font-size:13px;color:var(--muted);margin:4px 0 0}
+.take{font-size:14px;margin:8px 0 0}
+.take b{color:var(--br)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;border:1px solid var(--line);border-radius:16px;background:var(--panel);scrollbar-width:none;position:sticky;top:8px;z-index:3}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:0;background:transparent;color:var(--fg);font:inherit;font-size:14px;font-weight:600;padding:9px 14px;border-radius:12px;cursor:pointer}
+.tab.on{background:var(--br);color:#fff;font-weight:800}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 16px;box-shadow:0 2px 10px rgba(0,0,0,.04);scroll-margin-top:70px}
+.card h2{font-size:17px;font-weight:800;margin:0 0 4px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.card h2 small{font-size:12px;font-weight:500;color:var(--muted)}
+.note{font-size:12px;color:var(--muted);margin:0 0 12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px}
+.g3>div{padding:0 10px;border-left:1px solid var(--line)}
+.g3>div:first-child{border-left:0;padding-left:2px}
+.k{font-size:12px;color:var(--muted);margin:0}
+.v{font-size:26px;font-weight:800;margin:4px 0 0;line-height:1.1}
+.v .u{font-size:14px;font-weight:700;margin-left:1px}
+.v.br{color:var(--br)}
+.bar{position:relative;height:12px;border-radius:99px;background:var(--track);margin:16px 0 6px;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--br);transition:width .5s}
+.cap{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.cap b{color:var(--br);font-size:14px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.pill.g{background:rgba(30,142,90,.14);color:var(--ok)}
+.pill.y{background:rgba(217,119,6,.15);color:var(--warn)}
+.pill.r{background:var(--br-t);color:var(--br)}
+.ringrow{display:flex;align-items:center;gap:14px;margin-top:10px}
+.ring{position:relative;flex:0 0 128px;width:128px;height:128px}
+.ring svg{display:block;width:128px;height:128px}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .c b{font-size:28px;font-weight:800;line-height:1}
+.ring .c span{font-size:12px;color:var(--muted);margin-top:4px}
+.side{flex:1;display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--line);padding-left:12px;min-width:0}
+.side>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 8px;border-radius:10px}
+.side span{font-size:13px}
+.side b{font-size:19px;font-weight:800}
+.side .hl{background:var(--br-t)}
+.side .hl b{color:var(--br)}
+.box{background:var(--soft);border-radius:14px;padding:12px 6px}
+.box .g3{margin-top:0}
+.box .k{line-height:1.3;min-height:32px}
+.list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ct{border-radius:12px;background:var(--soft)}
+.ct.sel{outline:2px solid var(--br-l)}
+.ct summary{list-style:none;display:grid;grid-template-columns:72px 1fr 58px 16px;align-items:center;gap:10px;padding:11px 12px;cursor:pointer}
+.ct summary::-webkit-details-marker{display:none}
+.ct .nm{font-size:15px;font-weight:700}
+.ct .nm small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.ct .tr{height:10px;border-radius:99px;background:var(--track);overflow:hidden}
+.ct .tr i{display:block;height:100%;border-radius:99px}
+.ct .pc{font-size:16px;font-weight:800;text-align:right}
+.chev{width:14px;height:14px;transition:transform .2s}
+.ct[open] .chev{transform:rotate(180deg)}
+.chev path{fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f-g{background:var(--ok)}.f-y{background:var(--warn)}.f-r{background:var(--br)}
+.t-g{color:var(--ok)}.t-y{color:var(--warn)}.t-r{color:var(--br)}
+.ml{padding:2px 12px 12px}
+.mr{display:grid;grid-template-columns:62px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.mr .mn{font-weight:700}
+.mr .ms{color:var(--muted);font-size:12px}
+.mr .mp{font-weight:800;text-align:right}
+.who{list-style:none;margin:8px 0 0;padding:0}
+.who li{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:10px 2px;border-top:1px solid var(--line)}
+.who li:first-child{border-top:0}
+.rk{width:24px;height:24px;border-radius:8px;background:var(--br-t);color:var(--br);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.wn{font-size:15px;font-weight:700}
+.wn small{font-size:12px;font-weight:500;color:var(--muted);margin-left:6px}
+.ws{font-size:12px;color:var(--muted);margin-top:2px}
+.wv{text-align:right;font-size:12px;color:var(--muted)}
+.wv b{display:block;font-size:20px;color:var(--br);font-weight:800}
+.empty{font-size:13px;color:var(--muted);padding:10px 2px;margin:0}
+.foot{font-size:11px;color:var(--muted);margin:0;padding:0 4px 8px}
+.nav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;padding:8px 4px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.06);z-index:3}
+.nav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;font-size:12px;color:var(--muted);cursor:pointer;padding:4px 0}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav button.on{color:var(--br);font-weight:800}
+.err{background:var(--br-t);color:var(--br);border-radius:12px;padding:12px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head" id="top">
+    <h1>12월 학습 진척 현황</h1>
+    <p class="sub">기준: <span id="asof">—</span> · 12월 선행 차수</p>
+    <p class="take"><span id="t-scope">전체:</span> 1~10단계까지 끝낸 사람은 신청자의 <b class="num" data-k="rate10" data-u="%">—</b>이고, 11단계만 남은 사람이 <b class="num" data-k="only11">—</b>명이에요.</p>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="센터 선택"></nav>
+
+  <section class="card" id="ten">
+    <h2>1~11단계 학습 진척 <small>신청자 대비 · 지금 집중!</small></h2>
+    <div class="ringrow">
+      <div class="ring">
+        <svg viewBox="0 0 128 128" role="img" aria-label="1~10단계 완료율">
+          <circle cx="64" cy="64" r="52" fill="none" stroke="var(--track)" stroke-width="13"/>
+          <circle id="ring" cx="64" cy="64" r="52" fill="none" stroke="#A3123A" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 400" transform="rotate(-90 64 64)"/>
+        </svg>
+        <div class="c"><b class="num" data-k="rate10" data-u="%">—</b><span>1~10단계 완료</span></div>
+      </div>
+      <div class="side">
+        <div><span>신청 인원</span><b class="num" data-k="signup">—</b></div>
+        <div><span>1~10단계 완료</span><b class="num" data-k="done10">—</b></div>
+        <div class="hl"><span>11단계만 남음</span><b class="num" data-k="only11">—</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="sum">
+    <h2>1~5단계 학습 목표 <span class="pill" id="pill">—</span></h2>
+    <p class="note">목표 = 이번 달 1~5단계를 끝내야 하는 인원</p>
+    <div class="g3">
+      <div><p class="k">목표</p><p class="v num"><span data-k="target">—</span><span class="u">명</span></p></div>
+      <div><p class="k">달성</p><p class="v num br"><span data-k="done5">—</span><span class="u">명</span></p></div>
+      <div><p class="k">목표까지 남음</p><p class="v num"><span data-k="left">—</span><span class="u">명</span></p></div>
+    </div>
+    <div class="bar" role="img" aria-label="1~5단계 목표 달성률"><i id="bar5" style="width:0"></i></div>
+    <div class="cap"><span><span class="num" data-k="done5">—</span>명 / <span class="num" data-k="target">—</span>명</span><b class="num" data-k="rate5" data-u="%">—</b></div>
+  </section>
+
+  <section class="card" id="todo">
+    <h2>오늘 연락할 후보자</h2>
+    <p class="note">시험 임박 = 시험이 7일 안 남았는데 1~5단계를 다 못 끝낸 후보자</p>
+    <div class="box"><div class="g3">
+      <div><p class="k">시험 임박<br>진척 부족</p><p class="v num br"><span data-k="soon">—</span><span class="u">명</span></p></div>
+      <div><p class="k">11단계<br>직전</p><p class="v num"><span data-k="only11">—</span><span class="u">명</span></p></div>
+      <div><p class="k">목표 미달<br>매니저</p><p class="v num"><span data-k="em_miss">—</span><span class="u">명</span></p></div>
+    </div></div>
+  </section>
+
+  <section class="card" id="centers">
+    <h2>센터별 1~5단계 달성률 <small>누르면 매니저별</small></h2>
+    <div class="list" id="clist"><p class="empty">불러오는 중…</p></div>
+  </section>
+
+  <section class="card" id="mgr">
+    <h2>먼저 챙길 매니저 <small>시험 임박 많은 순</small></h2>
+    <ol class="who" id="who"><li class="empty">불러오는 중…</li></ol>
+  </section>
+
+  <p class="foot" id="foot">달성 100% 이상 / 근접 85% 이상 / 미달 85% 미만</p>
+
+  <nav class="nav" aria-label="바로가기">
+    <button type="button" class="on" data-go="top"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>요약</button>
+    <button type="button" data-go="todo"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>할 일</button>
+    <button type="button" data-go="centers"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>센터별</button>
+    <button type="button" data-go="mgr"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>매니저</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+  const CN = ['강남','서울','경인','충청','호남','부산경남','대구경북'];
+  let ROWS = [], SUM = {}, scope = '전체';
+  const fmt = (n) => (n == null || isNaN(n)) ? '—' : Number(n).toLocaleString('ko-KR');
+  const tone = (r) => r == null ? 'n' : (r >= 100 ? 'g' : (r >= 85 ? 'y' : 'r'));
+  const LBL = {g:'달성', y:'근접', r:'미달', n:'목표 없음'};
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 : null;
+
+  function summarize(rs){
+    const s = (f) => rs.reduce((a, r) => a + (+r[f] || 0), 0);
+    const target = s('target'), done5 = s('done5'), signup = s('signup'), done10 = s('done10');
+    const withT = rs.filter((r) => +r.target > 0);
+    return {signup, target, done5, left: Math.max(target - done5, 0), rate5: pct(done5, target),
+      done10, rate10: pct(done10, signup), soon: s('soon'), only11: s('only11_left'),
+      em_miss: withT.filter((r) => +r.done5 < +r.target).length};
+  }
+
+  function renderTop(){
+    const r = SUM[scope];
+    document.getElementById('t-scope').textContent = (scope === '전체' ? '전체' : scope + ' 센터') + ':';
+    document.querySelectorAll('[data-k]').forEach((e) => { const v = r[e.dataset.k]; e.textContent = v == null ? '—' : fmt(v) + (e.dataset.u || ''); });
+    const t = tone(r.rate5), p = document.getElementById('pill'); p.className = 'pill ' + t; p.textContent = LBL[t];
+    document.getElementById('bar5').style.width = Math.min(r.rate5 || 0, 100) + '%';
+    const C = 2 * Math.PI * 52; document.getElementById('ring').setAttribute('stroke-dasharray', (C * Math.min(r.rate10 || 0, 100) / 100) + ' ' + C);
+  }
+
+  function chev(){ const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'); s.setAttribute('viewBox', '0 0 14 14'); s.setAttribute('class', 'chev');
+    const p = document.createElementNS(ns, 'path'); p.setAttribute('d', 'M3 5l4 4 4-4'); s.appendChild(p); return s; }
+
+  function renderCenters(){
+    const box = document.getElementById('clist'); box.replaceChildren();
+    for (const c of CN) {
+      const r = SUM[c]; const t = tone(r.rate5);
+      const d = el('details', 'ct' + (scope === c ? ' sel' : '')); if (scope === c) d.open = true;
+      const sm = el('summary');
+      const nm = el('div', 'nm', c); nm.appendChild(el('small', null, '남은 ' + fmt(r.left) + '명'));
+      const tr = el('div', 'tr'); const fi = el('i', 'f-' + t); fi.style.width = Math.min(r.rate5 || 0, 100) + '%'; tr.appendChild(fi);
+      sm.append(nm, tr, el('div', 'pc num t-' + t, r.rate5 == null ? '—' : fmt(r.rate5) + '%'), chev());
+      d.appendChild(sm);
+      const ml = el('div', 'ml');
+      ROWS.filter((x) => x.center === c).map((x) => ({...x, rate5: pct(+x.done5, +x.target)}))
+        .sort((a, b) => (a.rate5 ?? 999) - (b.rate5 ?? 999)).forEach((x) => {
+          const row = el('div', 'mr');
+          row.append(el('div', 'mn', x.em), el('div', 'ms', fmt(x.done5) + '/' + fmt(x.target) + '명 · 1~10 ' + fmt(x.done10) + '명'),
+            el('div', 'mp num t-' + tone(x.rate5), x.rate5 == null ? '—' : fmt(x.rate5) + '%'));
+          ml.appendChild(row);
+        });
+      d.appendChild(ml); box.appendChild(d);
+    }
+  }
+
+  function renderWho(){
+    const box = document.getElementById('who'); box.replaceChildren();
+    const rs = ROWS.filter((r) => (scope === '전체' || r.center === scope) && +r.soon > 0)
+      .sort((a, b) => b.soon - a.soon || b.gap - a.gap).slice(0, 8);
+    if (!rs.length) { box.appendChild(el('li', 'empty', '시험 임박 진척 부족 후보자가 없어요.')); return; }
+    rs.forEach((r, i) => {
+      const li = el('li'); li.appendChild(el('div', 'rk', String(i + 1)));
+      const mid = el('div'); const wn = el('div', 'wn', r.em); wn.appendChild(el('small', null, r.center)); mid.appendChild(wn);
+      mid.appendChild(el('div', 'ws', '11단계 직전 ' + fmt(r.only11_left) + '명 · 1~5 남은 ' + fmt(Math.max(r.target - r.done5, 0)) + '명'));
+      li.appendChild(mid);
+      const wv = el('div', 'wv'); wv.appendChild(el('b', 'num', fmt(r.soon))); wv.append('시험 임박'); li.appendChild(wv);
+      box.appendChild(li);
+    });
+  }
+
+  function renderAll(){ renderTop(); renderCenters(); renderWho(); }
+
+  const tabs = document.getElementById('tabs');
+  ['전체', ...CN].forEach((s) => {
+    const b = el('button', 'tab' + (s === scope ? ' on' : ''), s); b.type = 'button';
+    b.addEventListener('click', () => { scope = s; tabs.querySelectorAll('.tab').forEach((x) => x.classList.toggle('on', x === b)); renderAll(); });
+    tabs.appendChild(b);
+  });
+  document.querySelectorAll('.nav button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.nav button').forEach((x) => x.classList.toggle('on', x === b));
+    document.getElementById(b.dataset.go).scrollIntoView({behavior: 'smooth', block: 'start'});
+  }));
+
+  fetch('data.json?t=' + Date.now(), {cache: 'no-store'}).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+    ROWS = d.rows || [];
+    SUM['전체'] = summarize(ROWS); CN.forEach((c) => SUM[c] = summarize(ROWS.filter((r) => r.center === c)));
+    document.getElementById('asof').textContent = d.label || '—';
+    document.getElementById('foot').textContent = '태블로 12월 학습진척 화면 숫자 기준 · 달성 100% 이상 / 근접 85% 이상 / 미달 85% 미만';
+    renderAll();
+  }).catch(() => {
+    const w = document.getElementById('clist'); w.replaceChildren(el('div', 'err', '데이터(data.json)를 불러오지 못했어요. 파일이 index.html과 같은 폴더에 있는지 확인해 주세요.'));
+  });
+})();
+</script>
+</body>
+</html>
