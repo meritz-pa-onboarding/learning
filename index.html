@@ -282,7 +282,10 @@ body{font-family:'Pretendard','Malgun Gothic','맑은 고딕','Apple SD Gothic N
   const T11 = fetch('targets11.json?t=' + Date.now(), {cache: 'no-store'}).then((r) => r.ok ? r.json() : {}).catch(() => ({}));
   fetch('data.json?t=' + Date.now(), {cache: 'no-store'}).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => T11.then((t) => {
     const tg = (t && t.target11) || {};
-    ROWS = (d.rows || []).map((r) => ({...r, target11: +tg[r.key] || 0, done11: Math.max((+r.done10 || 0) - (+r.only11_left || 0), 0)}));
+    // 태블로 표기와 목표 파일(targets11.json) 표기가 다른 매니저: [목표 파일 키, 화면 표시 이름]
+    const NAME_FIX = {'대구경북-이소영': ['대구경북-이소명', '이소명'], '대구경북-이은혜지': ['대구경북-이은예지', '이은혜지']};
+    ROWS = (d.rows || []).map((r) => { const f = NAME_FIX[r.key]; return f ? {...r, key: f[0], em: f[1]} : r; })
+      .map((r) => ({...r, target11: +tg[r.key] || 0, done11: Math.max((+r.done10 || 0) - (+r.only11_left || 0), 0)}));
     SUM['전체'] = summarize(ROWS); CN.forEach((c) => SUM[c] = summarize(ROWS.filter((r) => r.center === c)));
     document.getElementById('asof').textContent = d.label || '—';
     document.getElementById('foot').textContent = '태블로 12월 학습진척 화면 숫자 기준 · 달성 100% 이상 / 근접 85% 이상 / 미달 85% 미만';
